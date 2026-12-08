@@ -150,26 +150,46 @@
   }
   .card:hover::after{opacity:.22}
 
-  /* ── ФОТО (ИСПРАВЛЕНО) ── */
+  /* ── МАГИЯ ФОТО (КРАСИВО И БЕЗ ОБРЕЗКИ) ── */
   .photo{
     position:relative;
-    aspect-ratio: 4 / 3.2;
+    aspect-ratio: 16 / 10; /* Универсальный размер, чтобы было красиво */
     border-radius:18px;overflow:hidden;
     margin-bottom:22px;
     background:#0d0d14;
     border:1px solid rgba(255,255,255,.06);
+    display:flex;align-items:center;justify-content:center;
   }
+  /* Размытый фон из этой же фотографии, чтобы заполнить пустоту */
+  .photo::before{
+    content:'';position:absolute;inset:-20px;
+    background-image:var(--bg-img);
+    background-size:cover;
+    background-position:center;
+    filter:blur(20px) brightness(0.4);
+    z-index:0;
+    transition:filter .3s ease;
+  }
+  /* Сама фотография вписывается целиком */
   .photo img{
-    width:100%;
-    height:100%;
-    object-fit: cover;
-    object-position: center;
+    position:relative;
+    z-index:1;
+    max-width:100%;
+    max-height:100%;
+    width:auto;
+    height:auto;
+    object-fit:contain;
     display:block;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5)); /* Тень для объема */
+    transition: transform .4s ease;
   }
+  .photo:hover img{ transform: scale(1.03); }
+  
   .ph-fallback{
     position:absolute;inset:0;display:none;
     flex-direction:column;align-items:center;justify-content:center;gap:10px;
     background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.012));
+    z-index:2;
   }
   .ph-fallback::before{
     content:'';position:absolute;inset:0;
@@ -182,6 +202,7 @@
     font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
   }
   .photo.is-empty .ph-fallback{display:flex}
+  .photo.is-empty::before{display:none}
   .photo.is-empty img{display:none}
 
   .meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
@@ -268,8 +289,8 @@
   <article class="chapter reveal" style="--accent:#e8c9a0">
     <div class="marker">1</div>
     <div class="card">
-      <figure class="photo">
-        <img src="photos/6s-plus.jpg" alt="iPhone 6s Plus Gold 128GB" loading="lazy" onerror="fixImage(this)">
+      <figure class="photo" id="ph-1">
+        <img src="photos/6s-plus.jpg" alt="iPhone 6s Plus Gold" loading="lazy" onerror="fixImage(this, 'ph-1')">
         <div class="ph-fallback">
           <span class="ph-icon">📱</span><span class="ph-name">photos/6s-plus.jpg</span>
         </div>
@@ -287,8 +308,8 @@
   <article class="chapter reveal" style="--accent:#5d7062">
     <div class="marker">2</div>
     <div class="card">
-      <figure class="photo">
-        <img src="photos/11-pro-2.jpg" alt="iPhone 11 Pro Green 256GB" loading="lazy" onerror="fixImage(this)">
+      <figure class="photo" id="ph-2">
+        <img src="photos/11-pro-2.jpg" alt="iPhone 11 Pro Green" loading="lazy" onerror="fixImage(this, 'ph-2')">
         <div class="ph-fallback">
           <span class="ph-icon">📱</span><span class="ph-name">photos/11-pro-2.jpg</span>
         </div>
@@ -306,8 +327,8 @@
   <article class="chapter reveal" style="--accent:#a9c4de">
     <div class="marker">3</div>
     <div class="card">
-      <figure class="photo">
-        <img src="photos/13-pro-max.jpg" alt="iPhone 13 Pro Max Blue 256GB" loading="lazy" onerror="fixImage(this)">
+      <figure class="photo" id="ph-3">
+        <img src="photos/13-pro-max.jpg" alt="iPhone 13 Pro Max Blue" loading="lazy" onerror="fixImage(this, 'ph-3')">
         <div class="ph-fallback">
           <span class="ph-icon">📱</span><span class="ph-name">photos/13-pro-max.jpg</span>
         </div>
@@ -325,8 +346,8 @@
   <article class="chapter reveal" style="--accent:#4a6e8f">
     <div class="marker">4</div>
     <div class="card">
-      <figure class="photo">
-        <img src="photos/12-pro-max-1.jpg" alt="iPhone 12 Pro Max 256GB" loading="lazy" onerror="fixImage(this)">
+      <figure class="photo" id="ph-4">
+        <img src="photos/12-pro-max-1.jpg" alt="iPhone 12 Pro Max" loading="lazy" onerror="fixImage(this, 'ph-4')">
         <div class="ph-fallback">
           <span class="ph-icon">📱</span><span class="ph-name">photos/12-pro-max-1.jpg</span>
         </div>
@@ -344,8 +365,8 @@
   <article class="chapter reveal" style="--accent:#b8b0a5">
     <div class="marker">5</div>
     <div class="card">
-      <figure class="photo">
-        <img src="photos/15-pro-max.jpg" alt="iPhone 15 Pro Max 1TB Natural Titanium" loading="lazy" onerror="fixImage(this)">
+      <figure class="photo" id="ph-5">
+        <img src="photos/15-pro-max.jpg" alt="iPhone 15 Pro Max" loading="lazy" onerror="fixImage(this, 'ph-5')">
         <div class="ph-fallback">
           <span class="ph-icon">📱</span><span class="ph-name">photos/15-pro-max.jpg</span>
         </div>
@@ -363,8 +384,8 @@
   <article class="chapter reveal" style="--accent:#c2a47c">
     <div class="marker">6</div>
     <div class="card">
-      <figure class="photo">
-        <img src="photos/16-pro-max.jpg" alt="iPhone 16 Pro Max 1TB Desert Titanium" loading="lazy" onerror="fixImage(this)">
+      <figure class="photo" id="ph-6">
+        <img src="photos/16-pro-max.jpg" alt="iPhone 16 Pro Max" loading="lazy" onerror="fixImage(this, 'ph-6')">
         <div class="ph-fallback">
           <span class="ph-icon">📱</span><span class="ph-name">photos/16-pro-max.jpg</span>
         </div>
@@ -382,8 +403,8 @@
   <article class="chapter reveal" style="--accent:#8fb6d6">
     <div class="marker">7</div>
     <div class="card">
-      <figure class="photo">
-        <img src="photos/air.jpg" alt="iPhone Air 512GB Blue" loading="lazy" onerror="fixImage(this)">
+      <figure class="photo" id="ph-7">
+        <img src="photos/air.jpg" alt="iPhone Air" loading="lazy" onerror="fixImage(this, 'ph-7')">
         <div class="ph-fallback">
           <span class="ph-icon">📱</span><span class="ph-name">photos/air.jpg</span>
         </div>
@@ -401,8 +422,8 @@
   <article class="chapter reveal" style="--accent:#ff7a2f">
     <div class="marker">8</div>
     <div class="card">
-      <figure class="photo">
-        <img src="photos/17-pro-max-2.jpg" alt="iPhone 17 Pro Max 2TB Cosmic Orange" loading="lazy" onerror="fixImage(this)">
+      <figure class="photo" id="ph-8">
+        <img src="photos/17-pro-max-2.jpg" alt="iPhone 17 Pro Max" loading="lazy" onerror="fixImage(this, 'ph-8')">
         <div class="ph-fallback">
           <span class="ph-icon">📱</span><span class="ph-name">photos/17-pro-max-2.jpg</span>
         </div>
@@ -424,29 +445,36 @@
 </footer>
 
 <script>
-  // Функция спасения битых ссылок (регистр букв и расширения)
-  function fixImage(img) {
-    const photoBlock = img.closest('.photo');
-    const currentSrc = img.src;
+  // Умная подстановка фона и защита от битых путей
+  function fixImage(img, blockId) {
+    const block = document.getElementById(blockId);
     
-    // Если мы уже пробовали фиксы или это заглушка — показываем плейсхолдер
-    if (img.dataset.tried || currentSrc.startsWith('data:')) {
-      photoBlock.classList.add('is-empty');
-      return;
-    }
-    img.dataset.tried = 'true';
+    // Если картинка загрузилась — ставим её как размытый фон
+    img.onload = function() {
+      block.style.setProperty('--bg-img', `url('${img.src}')`);
+      block.classList.remove('is-empty');
+    };
 
-    const exts = ['.JPG', '.jpeg', '.JPEG', '.png', '.PNG'];
-    let url = new URL(currentSrc);
-    
-    for (let ext of exts) {
-       let newPath = url.pathname.replace(/\.jpg$/i, ext);
-       // Проверяем, существует ли файл с таким расширением
-       let testImg = new Image();
-       testImg.onload = function() {
-           img.src = url.origin + newPath;
-       };
-       testImg.src = url.origin + newPath;
+    // Если не загрузилась — проверяем другие расширения
+    if (!img.dataset.tried) {
+      img.dataset.tried = 'true';
+      const exts = ['.JPG', '.jpeg', '.JPEG', '.png', '.PNG'];
+      const url = new URL(img.src);
+      
+      for (let ext of exts) {
+        let newPath = url.pathname.replace(/\.jpg$/i, ext);
+        let testImg = new Image();
+        testImg.onload = function() {
+            img.src = url.origin + newPath;
+        };
+        testImg.src = url.origin + newPath;
+      }
+      // Если ничего не нашли — показываем заглушку
+      setTimeout(() => {
+        if (!img.complete || img.naturalWidth === 0) {
+          block.classList.add('is-empty');
+        }
+      }, 500);
     }
   }
 
