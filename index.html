@@ -153,7 +153,7 @@
   /* ── ФОТО (ИСПРАВЛЕНО) ── */
   .photo{
     position:relative;
-    aspect-ratio: 4 / 3.2; /* Чуть вытянули по высоте, чтобы вертикальные фото влезали лучше */
+    aspect-ratio: 4 / 3.2;
     border-radius:18px;overflow:hidden;
     margin-bottom:22px;
     background:#0d0d14;
@@ -163,7 +163,7 @@
     width:100%;
     height:100%;
     object-fit: cover;
-    object-position: center; /* Центрируем обрезку по центру экрана телефона */
+    object-position: center;
     display:block;
   }
   .ph-fallback{
@@ -269,7 +269,7 @@
     <div class="marker">1</div>
     <div class="card">
       <figure class="photo">
-        <img src="photos/6s-plus.jpg" alt="iPhone 6s Plus Gold 128GB" loading="lazy" onerror="this.closest('.photo').classList.add('is-empty')">
+        <img src="photos/6s-plus.jpg" alt="iPhone 6s Plus Gold 128GB" loading="lazy" onerror="fixImage(this)">
         <div class="ph-fallback">
           <span class="ph-icon">📱</span><span class="ph-name">photos/6s-plus.jpg</span>
         </div>
@@ -288,7 +288,7 @@
     <div class="marker">2</div>
     <div class="card">
       <figure class="photo">
-        <img src="photos/11-pro-2.jpg" alt="iPhone 11 Pro Green 256GB" loading="lazy" onerror="this.closest('.photo').classList.add('is-empty')">
+        <img src="photos/11-pro-2.jpg" alt="iPhone 11 Pro Green 256GB" loading="lazy" onerror="fixImage(this)">
         <div class="ph-fallback">
           <span class="ph-icon">📱</span><span class="ph-name">photos/11-pro-2.jpg</span>
         </div>
@@ -307,7 +307,7 @@
     <div class="marker">3</div>
     <div class="card">
       <figure class="photo">
-        <img src="photos/13-pro-max.jpg" alt="iPhone 13 Pro Max Blue 256GB" loading="lazy" onerror="this.closest('.photo').classList.add('is-empty')">
+        <img src="photos/13-pro-max.jpg" alt="iPhone 13 Pro Max Blue 256GB" loading="lazy" onerror="fixImage(this)">
         <div class="ph-fallback">
           <span class="ph-icon">📱</span><span class="ph-name">photos/13-pro-max.jpg</span>
         </div>
@@ -326,7 +326,7 @@
     <div class="marker">4</div>
     <div class="card">
       <figure class="photo">
-        <img src="photos/12-pro-max-1.jpg" alt="iPhone 12 Pro Max 256GB" loading="lazy" onerror="this.closest('.photo').classList.add('is-empty')">
+        <img src="photos/12-pro-max-1.jpg" alt="iPhone 12 Pro Max 256GB" loading="lazy" onerror="fixImage(this)">
         <div class="ph-fallback">
           <span class="ph-icon">📱</span><span class="ph-name">photos/12-pro-max-1.jpg</span>
         </div>
@@ -345,7 +345,7 @@
     <div class="marker">5</div>
     <div class="card">
       <figure class="photo">
-        <img src="photos/15-pro-max.jpg" alt="iPhone 15 Pro Max 1TB Natural Titanium" loading="lazy" onerror="this.closest('.photo').classList.add('is-empty')">
+        <img src="photos/15-pro-max.jpg" alt="iPhone 15 Pro Max 1TB Natural Titanium" loading="lazy" onerror="fixImage(this)">
         <div class="ph-fallback">
           <span class="ph-icon">📱</span><span class="ph-name">photos/15-pro-max.jpg</span>
         </div>
@@ -364,7 +364,7 @@
     <div class="marker">6</div>
     <div class="card">
       <figure class="photo">
-        <img src="photos/16-pro-max.jpg" alt="iPhone 16 Pro Max 1TB Desert Titanium" loading="lazy" onerror="this.closest('.photo').classList.add('is-empty')">
+        <img src="photos/16-pro-max.jpg" alt="iPhone 16 Pro Max 1TB Desert Titanium" loading="lazy" onerror="fixImage(this)">
         <div class="ph-fallback">
           <span class="ph-icon">📱</span><span class="ph-name">photos/16-pro-max.jpg</span>
         </div>
@@ -383,7 +383,7 @@
     <div class="marker">7</div>
     <div class="card">
       <figure class="photo">
-        <img src="photos/air.jpg" alt="iPhone Air 512GB Blue" loading="lazy" onerror="this.closest('.photo').classList.add('is-empty')">
+        <img src="photos/air.jpg" alt="iPhone Air 512GB Blue" loading="lazy" onerror="fixImage(this)">
         <div class="ph-fallback">
           <span class="ph-icon">📱</span><span class="ph-name">photos/air.jpg</span>
         </div>
@@ -402,7 +402,7 @@
     <div class="marker">8</div>
     <div class="card">
       <figure class="photo">
-        <img src="photos/17-pro-max-2.jpg" alt="iPhone 17 Pro Max 2TB Cosmic Orange" loading="lazy" onerror="this.closest('.photo').classList.add('is-empty')">
+        <img src="photos/17-pro-max-2.jpg" alt="iPhone 17 Pro Max 2TB Cosmic Orange" loading="lazy" onerror="fixImage(this)">
         <div class="ph-fallback">
           <span class="ph-icon">📱</span><span class="ph-name">photos/17-pro-max-2.jpg</span>
         </div>
@@ -424,6 +424,33 @@
 </footer>
 
 <script>
+  // Функция спасения битых ссылок (регистр букв и расширения)
+  function fixImage(img) {
+    const photoBlock = img.closest('.photo');
+    const currentSrc = img.src;
+    
+    // Если мы уже пробовали фиксы или это заглушка — показываем плейсхолдер
+    if (img.dataset.tried || currentSrc.startsWith('data:')) {
+      photoBlock.classList.add('is-empty');
+      return;
+    }
+    img.dataset.tried = 'true';
+
+    const exts = ['.JPG', '.jpeg', '.JPEG', '.png', '.PNG'];
+    let url = new URL(currentSrc);
+    
+    for (let ext of exts) {
+       let newPath = url.pathname.replace(/\.jpg$/i, ext);
+       // Проверяем, существует ли файл с таким расширением
+       let testImg = new Image();
+       testImg.onload = function() {
+           img.src = url.origin + newPath;
+       };
+       testImg.src = url.origin + newPath;
+    }
+  }
+
+  // Прогресс-бар
   const bar = document.getElementById('progress');
   addEventListener('scroll', () => {
     const h = document.documentElement;
@@ -431,6 +458,7 @@
     bar.style.width = p + '%';
   }, {passive:true});
 
+  // Анимация появления
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) {
